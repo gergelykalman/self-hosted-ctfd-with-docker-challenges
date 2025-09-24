@@ -6,7 +6,8 @@ user.
 
 Steps to install:
 - Install CTFd using the fork: https://github.com/gergelykalman/CTFd
-- Install the Docker plugin using the fork: https://github.com/gergelykalman/CTFd-Docker-Challenges
+  (use "obts" branch)
+- Install the Docker plugin using the fork: https://github.com/gergelykalman/CTFd-Docker-Challenges (use "obts" branch)
 - Allow CTFd to talk to the Docker daemon
   - we use TLS auth, so we need to generate certs
     - more info: https://docs.docker.com/engine/daemon/remote-access/
