@@ -14,7 +14,7 @@ Steps to install:
     - create directory for certs:
       - `mkdir /etc/docker/tls`
     - generate certs with `tls/docker_gencert.sh`
-      - fill out the variables in the script to the hostname and
+      - fill out the variables in the script with the hostname and
         public IP of the server
         - 127.0.0.1 might work for you, but for me with libvirt it didn't
     - test certs with `tls/test.sh`
@@ -25,7 +25,7 @@ Steps to install:
       ```
       [Service]
       ExecStart=
-      ExecStart=/usr/sbin/dockerd -H fd:// --tlsverify --tlscacert=/etc/docker/tls/ca.pem --tlscert=/etc/docker/tls/server-cert.pem --tlskey=/etc/docker/tls/server-key.pem -H tcp://127.0.0.1:2376 --containerd=/run/containerd/containerd.sock $DOCKER_OPTS
+      ExecStart=/usr/sbin/dockerd -H fd:// --tlsverify --tlscacert=/etc/docker/tls/ca.pem --tlscert=/etc/docker/tls/server-cert.pem --tlskey=/etc/docker/tls/server-key.pem -H tcp://MY_SERVER_IP_HERE:2376 --containerd=/run/containerd/containerd.sock $DOCKER_OPTS
       ```
     - `systemctl daemon-reload`
     - `systemctl restart docker.service`
